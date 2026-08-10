@@ -45,8 +45,10 @@ class Party(Entity):
             self.__internal_init__(10, 50, 15, 10, False, 0)
         elif profession is Profession.ARCHEOLOGIST:
             self.__internal_init__(10, 35, 10, 15, True, 0)
-        else:
+        elif profession is Profession.MERCHANT:
             self.__internal_init__(15, 35, 10, 10, False, 0)
+        else:
+            raise ValueError("A playable profession is required.")
 
     def __internal_init__(self, mp: int, hp: int, dam: int, supplies: int, expertise: bool, treasure: int, ):
         self.supplies = supplies
@@ -63,13 +65,17 @@ class Party(Entity):
     def has_movement(self) -> bool:
         return self.move_point > 0
 
-    def rest(self):
+    def rest(self) -> bool:
+        if not self.has_supplies():
+            return False
         self.move_point = self._max_move_point
         self.supplies -= 1
         self.reset_hp()
+        return True
 
     def spend_mp(self):
-        self.move_point -= 1
+        if self.has_movement():
+            self.move_point -= 1
 
     def has_supplies(self) -> bool:
         return self.supplies > 0
