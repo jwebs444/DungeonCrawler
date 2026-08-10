@@ -1,4 +1,5 @@
 from character import Enemy
+from typing import Optional
 from random import randint
 
 
@@ -30,11 +31,11 @@ def _random_enemy():
 
 
 class Room:
-    def __init__(self, monster: Enemy, loot_value: int):
-        self.monster: Enemy = monster
+    def __init__(self, monster: Optional[Enemy], loot_value: int):
+        self.monster = monster
         self.loot_value: int = loot_value
 
-    def get_monster(self) -> Enemy:
+    def get_monster(self) -> Optional[Enemy]:
         return self.monster
 
     def get_loot_value(self) -> int:
